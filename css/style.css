@@ -1,0 +1,105 @@
+/*
+  css/style.css
+  Homepage styles for Interactive Quiz Platform
+  - All homepage styles requested (hero, cards, hover effects, responsive)
+  - Use only HTML/CSS/JS; this file contains the styling for the homepage UI.
+*/
+
+:root{
+  --muted: #6b7280;
+  --accent: #6f8ef3;
+  --accent-2: #a2e7f5;
+  --card-shadow: 0 12px 36px rgba(16,24,40,0.06);
+  --glass-bg: rgba(255,255,255,0.72);
+  --glass-border: rgba(255,255,255,0.6);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color:#0b1220;
+  background: transparent; /* background provided by background.css */
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Slight subtle pattern using layered gradients */
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image: radial-gradient(rgba(255,255,255,0.01) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity:0.7;
+  mix-blend-mode: overlay;
+}
+
+.home-root{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:48px 20px;}
+
+.hero{width:100%;display:flex;align-items:center;justify-content:center;padding:36px 0;}
+.hero-inner{max-width:1100px;text-align:center;padding:36px;border-radius:18px;background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--card-shadow);backdrop-filter: blur(8px) saturate(120%);}
+
+.hero-title{
+  font-size:clamp(28px,4.5vw,44px);
+  margin:0 0 8px 0;
+  font-weight:700;
+  color:#0b1228; /* default: somewhat dark for better legibility */
+  transition: color .28s ease, transform .28s cubic-bezier(.2,.9,.2,1), text-shadow .28s ease;
+}
+
+/* Hover / focus effect: apply a soft neon gradient + glow and slight lift */
+.hero-title:hover,
+.hero-title:focus-visible{
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent; /* show gradient fill */
+  transform: translateY(-4px);
+  text-shadow: 0 12px 36px rgba(111,142,243,0.12), 0 4px 12px rgba(94,224,255,0.06);
+}
+
+/* Reduce motion users: avoid translate and long transitions */
+@media (prefers-reduced-motion: reduce){
+  .hero-title{transition:none}
+  .hero-title:hover,.hero-title:focus-visible{transform:none;text-shadow:none}
+}
+.hero-sub{margin:0;color:var(--muted);font-weight:500}
+
+/* Cards grid */
+.cards-section{width:100%;display:flex;justify-content:center;margin-top:28px}
+.cards-grid{max-width:1100px;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:6px}
+
+.quiz-card{
+  display:flex;align-items:center;gap:18px;text-decoration:none;padding:20px;border-radius:14px;background:var(--glass-bg);
+  color:inherit;box-shadow: 0 8px 30px rgba(12,18,28,0.06);border:1px solid var(--glass-border);transition: transform .18s cubic-bezier(.2,.9,.2,1), box-shadow .18s ease, background .18s ease;
+  transform-style:preserve-3d;position:relative;overflow:hidden;}
+
+/* 3D-like hover using pseudo element */
+.quiz-card::after{
+  content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg, rgba(91,141,239,0.06), rgba(123,223,246,0.03));transform-origin:center;transition:transform .18s ease, opacity .18s ease;opacity:0;}
+
+.quiz-card:hover{transform: translateY(-10px) scale(1.03);box-shadow:0 20px 50px rgba(2,6,23,0.75)}
+.quiz-card:hover::after{transform:scale(1.05);opacity:1}
+
+.card-icon{flex:0 0 72px;height:72px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(180deg, rgba(91,141,239,0.12), rgba(123,223,246,0.06));box-shadow: 0 6px 18px rgba(91,141,239,0.06);}
+.card-body h3{margin:0;font-size:18px;font-weight:600}
+.card-body .muted{margin:6px 0 0 0;font-size:13px;color:var(--muted)}
+
+/* Focus state for accessibility */
+.quiz-card:focus{outline:3px solid rgba(91,141,239,0.16);transform:translateY(-6px) scale(1.02)}
+
+/* Responsive */
+@media (max-width:900px){
+  .cards-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .hero-inner{padding:20px;border-radius:12px}
+  .cards-grid{grid-template-columns:1fr;gap:16px}
+  .card-icon{flex:0 0 56px;height:56px;font-size:22px}
+}
+
+/* Small utility */
+.muted{color:var(--muted)}
+
+/* End of homepage styles */

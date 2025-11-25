@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiz Results</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/background.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/result.css">
+  </head>
+  <body>
+    <!-- Background layers: full-screen and attached directly to body -->
+    <div class="bg-gradient-anim" aria-hidden="true"></div>
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+
+    <main class="result-root">
+      <div class="result-card">
+        <h1 id="quiz-name">Results</h1>
+
+        <div class="score-wrap">
+          <div id="score" class="score">-- / 15</div>
+          <div id="percentage" class="percentage">--%</div>
+        </div>
+
+        <div id="message" class="message muted">Calculating performance...</div>
+
+        <div class="result-actions">
+          <button id="btn-cert" class="btn primary">Download Certificate</button>
+          <button id="btn-home" class="btn">Back to Home</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="../assets/js/background.js" defer></script>
+    <script src="../assets/js/result.js" defer></script>
+  </body>
+</html>

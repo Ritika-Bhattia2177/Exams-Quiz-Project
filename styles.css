@@ -1,0 +1,60 @@
+/*
+ Global stylesheet for the Interactive Quiz Platform
+ - Colors, layout, simple animations, and hover effects belong here.
+ - Keep it modular: move component styles to separate files if project grows.
+*/
+
+:root {
+  /* color system */
+  --bg: #0f1724;
+  --card: #0b1220;
+  --muted: #9aa4b2;
+  --accent: #5b8def;
+  --success: #22c55e;
+  --danger: #ef4444;
+}
+
+html,body { height:100%; }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg,var(--bg), #071027);
+  color: #e6eef6;
+  margin: 0;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.container {
+  max-width: 900px;
+  margin: 48px auto;
+  padding: 24px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(2,6,23,0.7);
+}
+
+.quiz-choices { display:flex; gap: 12px; flex-wrap:wrap; }
+.quiz-btn {
+  flex: 1 1 200px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.quiz-btn:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(91,141,239,0.12); }
+
+/* Simple focus-visible style for accessibility */
+.quiz-btn:focus-visible { outline: 3px solid rgba(91,141,239,0.18); }
+
+/* Utility classes */
+.hidden { display:none; }
+
+/* Small responsive tweaks */
+@media (max-width:600px) {
+  .container { margin: 16px; padding: 16px; }
+  .quiz-choices { flex-direction:column; }
+}

@@ -1,0 +1,103 @@
+/*
+  css/quiz.css
+  Styles for quiz pages (container, top bar, question, options, timer, buttons)
+  - Uses Poppins font (import in HTML) but provides fallbacks
+  - Modern option buttons with hover/scale, glow, and smooth transitions
+*/
+
+:root{
+  --muted: #6b7280;
+  --accent: #6f8ef3; /* soft pastel blue */
+  --accent-2: #a2e7f5; /* soft aqua */
+  --success: #22c55e;
+  --danger: #ef4444;
+  --card-shadow: 0 12px 36px rgba(16,24,40,0.06);
+  --glass-bg: rgba(255,255,255,0.72);
+  --glass-border: rgba(255,255,255,0.6);
+  --option-bg: rgba(255,255,255,0.92);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+  color: #0b1220;
+  background: transparent; /* background handled by background.css */
+  -webkit-font-smoothing:antialiased;
+}
+
+.quiz-root{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.quiz-container{
+  width:100%;max-width:980px;
+  background: var(--glass-bg);
+  border-radius:16px;
+  padding:26px 28px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* Top bar */
+.quiz-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.quiz-title{font-size:20px;font-weight:700;color:#0f1724}
+.quiz-meta{display:flex;gap:12px;align-items:center}
+.question-count{color:var(--muted);font-weight:600}
+.timer{background:linear-gradient(90deg, rgba(111,142,243,0.08), rgba(162,231,245,0.04));padding:8px 12px;border-radius:10px;font-weight:700;color:var(--accent)}
+
+/* Main question */
+.quiz-main{display:flex;flex-direction:column;gap:20px}
+.question{font-size:18px;padding:12px 6px;color:#0b1220}
+
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* Progress bar */
+.progress-wrap{width:100%;background:linear-gradient(90deg, rgba(255,255,255,0.35), rgba(255,255,255,0.22));border-radius:999px;padding:6px;margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)}
+.progress-bar{height:12px;border-radius:999px;background:linear-gradient(90deg,var(--accent), var(--accent-2));width:0%;transition:width 520ms cubic-bezier(.2,.9,.2,1);box-shadow:0 10px 24px rgba(111,142,243,0.08)}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:8px}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:6px}
+.option-btn{
+  display:flex;
+  align-items:center;
+  padding:14px 16px;
+  border-radius:12px;
+  background: var(--option-bg);
+  border:1px solid rgba(15,23,36,0.04);
+  cursor:pointer;
+  transition:transform .16s cubic-bezier(.2,.9,.2,1), box-shadow .16s ease, background .16s ease, color .12s ease;
+  box-shadow: 0 6px 18px rgba(12,18,28,0.06);
+  font-weight:600;
+  color: #0b1220; /* dark readable text */
+  min-height:58px; /* clear clickable area */
+  text-align:left;
+  line-height:1.2;
+  outline:none;
+}
+
+.option-btn:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 40px rgba(111,142,243,0.12);}
+.option-btn:focus{box-shadow:0 18px 40px rgba(111,142,243,0.18);border-color:rgba(111,142,243,0.14)}
+.option-btn:active{transform:translateY(-2px) scale(1.01)}
+
+/* Selected/disabled/correct/wrong states */
+.option-btn.selected{box-shadow:0 18px 50px rgba(111,142,243,0.12);transform:scale(1.02);border-color:rgba(111,142,243,0.12)}
+.option-btn.correct{background:linear-gradient(90deg, rgba(34,197,94,0.12), rgba(162,231,245,0.02));border-color: rgba(34,197,94,0.18);}
+.option-btn.wrong{background:linear-gradient(90deg, rgba(239,68,68,0.06), rgba(255,255,255,0.01));border-color: rgba(239,68,68,0.16);opacity:0.96}
+.option-btn.disabled{pointer-events:none;opacity:0.9}
+
+/* Footer */
+.quiz-footer{display:flex;justify-content:flex-end;margin-top:20px}
+.btn{padding:10px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+.btn.primary{background:linear-gradient(90deg,var(--accent), var(--accent-2));color:#021226;box-shadow:0 12px 30px rgba(111,142,243,0.12);transition:transform .14s ease,box-shadow .14s ease;}
+.btn.primary:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* Responsive */
+@media (max-width:720px){
+  .options{grid-template-columns:1fr;}
+  .quiz-container{padding:16px}
+  .question{font-size:16px}
+}
+
+/* small utilities */
+.muted{color:var(--muted)}
+
+/* End of quiz styles */

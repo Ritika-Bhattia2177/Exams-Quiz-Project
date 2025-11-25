@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Certificate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/background.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/certificate.css">
+  </head>
+  <body>
+    <!-- Background layers: full-screen and attached directly to body -->
+    <div class="bg-gradient-anim" aria-hidden="true"></div>
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+
+    <main class="certificate-root">
+      <div class="certificate-frame">
+        <section id="certificate" class="certificate">
+          <div class="certificate-inner">
+            <h1 class="cert-title">Certificate of Achievement</h1>
+            <p class="cert-sub">This is to certify that</p>
+            <h2 id="user-name" class="cert-name">[Full Name]</h2>
+
+            <p class="cert-line">has successfully completed the quiz with the following score:</p>
+
+            <div class="cert-stats">
+              <div class="stat">
+                <div class="stat-value" id="cert-score">-- / 15</div>
+                <div class="stat-label">Score</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value" id="cert-percentage">--%</div>
+                <div class="stat-label">Percentage</div>
+              </div>
+            </div>
+
+            <p id="cert-message" class="cert-message">Congratulations on your achievement!</p>
+
+            <div class="cert-footer">
+              <div class="signature">
+                <div class="sig-line">__________________________</div>
+                <div class="sig-title">Authorized Signature</div>
+              </div>
+              <div class="cert-date">Date: <span id="cert-date">--</span></div>
+            </div>
+
+            <div class="cert-actions">
+              <button id="btn-image" class="btn primary">Download Certificate as Image</button>
+              <button id="btn-download" class="btn">Print / Save PDF</button>
+              <button id="btn-home" class="btn">Back to Home</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <!-- html2canvas for client-side image export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="../assets/js/background.js" defer></script>
+    <script src="../assets/js/certificate.js" defer></script>
+  </body>
+</html>

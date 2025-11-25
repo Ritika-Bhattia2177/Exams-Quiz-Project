@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JavaScript Quiz — Interactive Quiz Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/background.css">
+  <link rel="stylesheet" href="../css/quiz.css">
+  </head>
+  <body>
+    <!-- Background layers: full-screen and attached directly to body -->
+    <div class="bg-gradient-anim" aria-hidden="true"></div>
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+
+    <main class="quiz-root">
+      <div class="quiz-container">
+        <div class="quiz-topbar">
+          <div class="quiz-title" id="quiz-title">JavaScript Quiz</div>
+          <div class="quiz-meta">
+            <div class="question-count" id="question-count">Question 1/15</div>
+            <div class="timer" id="timer">60s</div>
+          </div>
+
+          <!-- Progress bar and meta -->
+          <div class="progress-meta">
+            <div class="progress-label">Progress</div>
+            <div class="progress-label" id="progress-percentage">0%</div>
+          </div>
+          <div class="progress-wrap" aria-hidden="false">
+            <div id="progress-bar" class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+          </div>
+        </div>
+
+        <section class="quiz-main">
+          <div class="question" id="question-text">Loading question...</div>
+
+          <div class="options" id="options">
+            <!-- Option buttons will be injected here -->
+          </div>
+        </section>
+
+        <footer class="quiz-footer">
+          <button class="btn primary" id="next-btn" disabled>Next Question</button>
+        </footer>
+      </div>
+    </main>
+
+    <script src="../assets/js/background.js" defer></script>
+    <script src="jsQuiz.js" defer></script>
+  </body>
+</html>

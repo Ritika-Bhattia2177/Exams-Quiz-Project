@@ -1,0 +1,67 @@
+<!-- ...existing code... -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interactive Quiz Platform</title>
+
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared animated light background + homepage styles -->
+  <link rel="stylesheet" href="css/background.css">
+  <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!-- Background layers: full-screen and attached directly to body so animation is visible behind all content -->
+    <div class="bg-gradient-anim" aria-hidden="true"></div>
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+
+    <main class="home-root">
+      <header class="hero">
+        <div class="hero-inner">
+          <h1 class="hero-title">Interactive Quiz Platform</h1>
+          <p class="hero-sub">Test your skills in HTML, CSS, and JavaScript</p>
+        </div>
+      </header>
+
+      <section class="cards-section">
+        <div class="cards-grid">
+          <a class="quiz-card" href="quizzes/html-quiz.html" aria-label="Start HTML Quiz">
+            <div class="card-icon">&lt;/&gt;</div>
+            <div class="card-body">
+              <h3>HTML Quiz</h3>
+              <p class="muted">15 questions · Beginner → Intermediate</p>
+            </div>
+          </a>
+
+          <a class="quiz-card" href="quizzes/css-quiz.html" aria-label="Start CSS Quiz">
+            <div class="card-icon">🎨</div>
+            <div class="card-body">
+              <h3>CSS Quiz</h3>
+              <p class="muted">15 questions · Styling & Layout</p>
+            </div>
+          </a>
+
+          <a class="quiz-card" href="quizzes/js-quiz.html" aria-label="Start JavaScript Quiz">
+            <div class="card-icon">⚡</div>
+            <div class="card-body">
+              <h3>JavaScript Quiz</h3>
+              <p class="muted">15 questions · Logic & DOM</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- No quiz logic here — homepage only. Keep a small script for accessibility / focus handling if desired. -->
+    <script src="assets/js/background.js" defer></script>
+  </body>
+</html>
+<!-- ...existing code... -->

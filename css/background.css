@@ -1,0 +1,132 @@
+/*
+  css/background.css
+  Premium animated pastel background with lightweight motion effects.
+  - Soft pastel animated gradient (hue shifting + subtle movement)
+  - Floating blurred 'blobs' with organic keyframe motion (Framer Motion inspired)
+  - Mouse-based parallax (light-weight, requestAnimationFrame)
+  - Particle overlay and glass-layer helpers for depth
+  Accessibility: honors prefers-reduced-motion.
+
+  Usage: include this stylesheet on all pages. Optionally include
+  `assets/js/background.js` to enable interactive parallax and mouse-driven subtle motion.
+*/
+
+:root{
+  /* Dark neon palette for premium futuristic look */
+  --bg-a: #0f1022; /* deep indigo */
+  --bg-b: #0b1228; /* near-black blue */
+  --neon-pink: #ff6fb5;
+  --neon-purple: #9b7bff;
+  --neon-blue: #5ee0ff;
+
+  /* Motion tuning */
+  --bg-speed: 22s;       /* base gradient animation duration (slow & smooth) */
+  --blob-speed-1: 28s;   /* blob motion durations */
+  --blob-speed-2: 34s;
+  --blob-speed-3: 30s;
+}
+
+/* Base: make page transparent and set safe defaults */
+html,body{height:100%;}
+body{
+  margin:0;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(16,10,35,0.5), transparent 10%),
+              linear-gradient(180deg, var(--bg-a), var(--bg-b));
+  color: #e6eef8;
+  position:relative;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+
+/* Animated gradient layer: smooth hue shifting and subtle movement */
+.bg-gradient-anim{
+  position:fixed;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:0.95;
+  background: radial-gradient(600px 400px at 15% 20%, rgba(155,123,255,0.07), transparent 10%),
+              radial-gradient(700px 420px at 85% 80%, rgba(94,224,255,0.06), transparent 12%),
+              linear-gradient(120deg, rgba(11,9,30,0.7), rgba(4,6,20,0.9));
+  filter: saturate(1.1) blur(0.2px);
+  transition: opacity .35s ease;
+  animation: gradientShift var(--bg-speed) ease-in-out infinite;
+}
+
+@keyframes gradientShift{
+  0%{ transform: translate3d(0,0,0) scale(1); filter: hue-rotate(0deg) saturate(1); }
+  50%{ transform: translate3d(-6px,-3px,0) scale(1.01); filter: hue-rotate(8deg) saturate(1.04); }
+  100%{ transform: translate3d(0,0,0) scale(1); filter: hue-rotate(-6deg) saturate(.98); }
+}
+
+/* Floating organic blobs layer - multiple large blurred shapes for depth */
+.bg-blobs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:visible}
+.bg-blobs .blob{position:absolute;border-radius:48%;filter:blur(40px);opacity:0.75;mix-blend-mode:screen;transform-origin:center}
+.bg-blobs .b1{width:520px;height:520px;left:-10%;top:6%;background:linear-gradient(135deg, rgba(155,123,255,0.12), rgba(0,0,0,0));animation:blobMove1 var(--blob-speed-1) infinite ease-in-out}
+.bg-blobs .b2{width:480px;height:480px;right:-8%;bottom:6%;background:linear-gradient(135deg, rgba(94,224,255,0.12), rgba(0,0,0,0));animation:blobMove2 var(--blob-speed-2) infinite ease-in-out}
+.bg-blobs .b3{width:360px;height:360px;left:50%;top:58%;transform:translateX(-50%);background:linear-gradient(135deg, rgba(255,111,181,0.10), rgba(0,0,0,0));animation:blobMove3 var(--blob-speed-3) infinite ease-in-out}
+
+/* Organic keyframes: subtle translation + rotation + scale for an alive feeling */
+@keyframes blobMove1{0%{transform:translateY(0) rotate(0deg) scale(1)}25%{transform:translateY(-22px) rotate(6deg) scale(1.02)}50%{transform:translateY(6px) rotate(-4deg) scale(1)}75%{transform:translateY(-10px) rotate(2deg) scale(1.01)}100%{transform:translateY(0) rotate(0deg) scale(1)}}
+@keyframes blobMove2{0%{transform:translateY(0) rotate(0deg) scale(1)}25%{transform:translateY(16px) rotate(-6deg) scale(1.01)}50%{transform:translateY(-8px) rotate(4deg) scale(1)}75%{transform:translateY(10px) rotate(-2deg) scale(1.02)}100%{transform:translateY(0) rotate(0deg) scale(1)}}
+@keyframes blobMove3{0%{transform:translateY(0) rotate(0deg) scale(1)}25%{transform:translateY(-12px) rotate(8deg) scale(1.03)}50%{transform:translateY(6px) rotate(-3deg) scale(1)}75%{transform:translateY(-8px) rotate(3deg) scale(1.01)}100%{transform:translateY(0) rotate(0deg) scale(1)}}
+
+/* Particles: subtle, low-contrast dots using pseudo-element grid with opacity to keep it lightweight */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.22;mix-blend-mode:overlay;
+  background-image: radial-gradient(rgba(15,23,42,0.02) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Light glass layer helper for cards: use this class to create a consistent glass base */
+.glass-surface{background: rgba(255,255,255,0.72); border:1px solid rgba(255,255,255,0.6); box-shadow: 0 14px 42px rgba(12,18,28,0.06); backdrop-filter: blur(8px) saturate(120%);}
+
+/* Subtle header animation (fade-up) used by the homepage header */
+.fade-slide-up{opacity:0;transform:translateY(10px);animation:fadeUp .72s cubic-bezier(.2,.9,.2,1) forwards .18s}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+/* Parallax transform targets - will be manipulated by JS for mouse movement parallax */
+.parallax{transform: translate3d(0,0,0); will-change: transform}
+
+/* Ensure content layers sit above background */
+.site-root, main, .home-root, .quiz-root, .result-root, .certificate-root{position:relative;z-index:2}
+
+/* Reduced motion preference: disable heavy animations */
+@media (prefers-reduced-motion: reduce){
+  .bg-gradient-anim, .bg-blobs .blob, .fade-slide-up{ animation: none !important; }
+}
+
+/* Small utility to reduce pointer events on background for improved performance */
+.bg-blobs, .bg-gradient-anim, body::before{pointer-events:none}
+
+/* End of background.css */
+
+/* -----------------------------
+   Floating symbols layer
+   - A set of small pastel symbols that float slowly behind content
+   - Generated dynamically by JS with randomized position, size, opacity, and timing
+   - Uses transform and opacity only to remain GPU-accelerated and lightweight
+   ----------------------------- */
+.bg-symbols{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:1}
+.bg-symbols .symbol{
+  position:absolute;display:block;pointer-events:none;left:0;top:0;
+  fill: none;
+  will-change: transform, opacity, filter;
+  transform: translate3d(0,0,0);
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 6px 18px rgba(99,102,241,0.08));
+}
+
+/* single keyframe used for soft floating motion (subpixel transforms) */
+@keyframes symbolFloat{
+  0% { transform: translate3d(var(--tx-start,0px), var(--ty-start,0px), 0) rotate(var(--r-start,0deg)) scale(var(--s-start,1)); opacity: var(--o-start,0.06); }
+  50% { transform: translate3d(var(--tx-mid,0px), var(--ty-mid,-8px), 0) rotate(var(--r-mid,6deg)) scale(var(--s-mid,1.02)); opacity: var(--o-mid,0.09); }
+  100% { transform: translate3d(var(--tx-end,0px), var(--ty-end,0px), 0) rotate(var(--r-end,0deg)) scale(var(--s-end,1)); opacity: var(--o-end,0.06); }
+}
+
+/* responsiveness: fewer symbols or smaller sizes on small screens */
+@media (max-width:720px){
+  .bg-symbols .symbol{font-size:12px}
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .bg-symbols .symbol{animation:none !important;}
+}
+
